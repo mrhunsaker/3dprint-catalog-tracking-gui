@@ -184,3 +184,14 @@ Michael Ryan Hunsaker, M.Ed., Ph.D. <hunsakerconsulting@gmaillcom>
 
 ---
 For questions or contributions, open an issue or pull request on GitHub.
+
+## Automated tests
+
+The `.github/workflows/maven.yml` workflow runs the JUnit 5 suite and packages the application with Java 21 on pushes and pull requests to `main`. Run the same checks locally:
+
+```bash
+mvn --batch-mode test
+mvn --batch-mode -DskipTests package
+```
+
+Tests should use temporary directories and synthetic project records; do not include real production job data in fixtures.
